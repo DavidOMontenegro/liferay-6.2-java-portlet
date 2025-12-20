@@ -1,0 +1,64 @@
+<portlet-app version="2.0" xmlns="http://java.sun.com/xml/ns/portlet/portlet-app_2_0.xsd">
+
+    <event-definition>
+        <qname xmlns:x="http://example.com/events">
+            x:employeeSelected
+        </qname>
+        <value-type>java.lang.Long</value-type>
+    </event-definition>
+
+    <portlet>
+        <portlet-name>employee-list</portlet-name>
+        <portlet-class>com.example.employee.EmployeeListPortlet</portlet-class>
+
+        <supported-processing-event>
+            <qname xmlns:x="http://example.com/events">
+                x:employeeSelected
+            </qname>
+        </supported-processing-event>
+
+        <supported-public-render-parameter>
+            selectedEmployeeId
+        </supported-public-render-parameter>
+
+        <supports>
+            <mime-type>text/html</mime-type>
+            <portlet-mode>view</portlet-mode>
+        </supports>
+    </portlet>
+
+    <portlet>
+        <portlet-name>employee-details</portlet-name>
+        <portlet-class>com.example.employee.EmployeeDetailsPortlet</portlet-class>
+
+        <supported-processing-event>
+            <qname xmlns:x="http://example.com/events">
+                x:employeeSelected
+            </qname>
+        </supported-processing-event>
+
+        <supports>
+            <mime-type>text/html</mime-type>
+            <portlet-mode>view</portlet-mode>
+        </supports>
+    </portlet>
+
+    <portlet>
+        <portlet-name>employee-preferences</portlet-name>
+        <portlet-class>com.example.employee.EmployeePreferencesPortlet</portlet-class>
+
+        <supports>
+            <mime-type>text/html</mime-type>
+            <portlet-mode>view</portlet-mode>
+            <portlet-mode>edit</portlet-mode>
+        </supports>
+    </portlet>
+
+    <public-render-parameter>
+        <identifier>selectedEmployeeId</identifier>
+        <qname xlmns:x="http://example.com/params">
+            x:selectedEmployeeId
+        </qname>
+    </public-render-parameter>
+
+</portlet-app>

@@ -1,0 +1,16 @@
+<liferay-portlet-app>
+    <portlet>
+        <portlet-name>employee-list</portlet-name>
+        <instanceable>true</instanceable>
+    </portlet>
+
+    <portlet>
+        <portlet-name>employee-details</portlet-name>
+        <instanceable>true</instanceable>
+    </portlet>
+
+    <portlet>
+        <portlet-name>employee-preferences</portlet-name>
+        <instanceable>false</instanceable>
+    </portlet>
+</liferay-portlet-app>
